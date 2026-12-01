@@ -111,6 +111,16 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .seg input:checked+span{background:var(--water);color:var(--waterInk);border-color:var(--water)}
 .seg input:focus-visible+span{outline:3px solid var(--sky)}
 .avvik p{margin:4px 0 8px}
+input.bad,select.bad{border-color:var(--hot);box-shadow:0 0 0 2px rgba(232,89,12,.25)}
+#tut{position:fixed;inset:0;z-index:30}#tut[hidden]{display:none}
+.tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,20,27,.62);outline:3px solid #72ce9b;transition:all .25s;pointer-events:none}
+.tdim{position:fixed;inset:0;background:rgba(4,20,27,.62)}
+.tutb{position:fixed;background:#fff;color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transition:top .25s,bottom .25s}
+.tutb h3{margin:6px 0 6px;font-size:18px}.tutb p{margin:0}
+.tdots{display:flex;align-items:center;gap:6px}.tdots span{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots span.on{background:var(--water);width:20px;border-radius:4px}
+.tdots small{margin-left:auto;color:var(--mute);font-size:13px;font-weight:600}
+.tutrow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+@media(prefers-reduced-motion:reduce){.tspot,.tutb{transition:none}}
 .thumbs,.rthumbs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
 .thumbs img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:var(--surf)}
 .rthumbs img{width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid #c9d6dc}
@@ -153,7 +163,8 @@ footer a{color:var(--water)}
 <div class="app" id="app">
 <header><button id="back" hidden aria-label="Tilbake">‹</button><img class="mark" id="mark" src="data:image/webp;base64,UklGRjIiAABXRUJQVlA4WAoAAAAQAAAAxwAAUgAAQUxQSPEOAAABoEbb1mG5+gqN2LaddOykYxsd23q2bVuxbeOp0y92Oi+22bz3VtV3xqjvfKeqrn5HBERJVsM2ldoyMlaQAOkJlB9gEVs0XRE9FW878YsVKWduPHj08M7Fo9t+e6l3tVghj64pLBoWVRfvVRj6w3/3wblkn1n+dMMY0aBGvR9Ns/kavZWSDaJYpmlxXCxbBo6ESf02UbcFjGqEIgy1/PP7wC6mYXEXf7hlGmCXk29UZEyNXoTgb78kHQAMk4OHYhkcIGNhc0FEK0od+I9osUjF25o3DbsIw6YbbL4NrRmLOisNVumgAwCcet8yDdOpjbBxSb7ltRnTosyH6Ix1sjlMk5oqjrq8c3zP6gWz5yzemHI+DZAkxATbAmR/ktdujC5v1VgOYFq0ucKl1a/0qJaPEC62WNNxPx7yASmfCXCuXxRpVDQW/3oGWKbMbwEE/n2taU7J0jVRZG1XGrcuDSgZDYC5hZgeJfpkLPEwAEHZfMderYnhhKYqCjHNiqajiSozc78kH6CZvNCJqdGAS2fxnwIYnKACK7towlPdzokqEITSZYP9rtSN3fimzRUF2BoeBm4Rfpb5cx0Ed7wDplbrBSNutGBdxHNpjM3ygQHyPBi/VhOO6Nk6MRjqZndjyo2pdSK76iz/UgCTWCrWJBB4LSiE/uxju1GqD7tGctVZg1Nyn3bTyd5BRp0aY1U2AViSJ5hjmB65fSRlyGwGBN7PFXycpjP2VLYkucXhuQjdilWFvWWzyYP/rwljWkhAVJNTUuUmvMH0CKwai5kLFpeXx/dj7LGHyrNXSl1wA95legT+FtxBsV3qzBQthCvtB2BFbtVZhWOUHW4oHlJDVDQ2wQJLqi9FWNVZ0+vyugDwDmNaqDF6ryyiTo2kqmisXzqYUh9pg8PgOBnD2jwCUzKqgZFTVYU9I283BlxsEBbj1VmTBxJp+VoxLVL6136QP9KAvSWF2sKiNn6IqwV3KjI1Mvoouh0MeV1bnYtpYTOc5ukcVROO51GVSDg3NzlPfeRP6NQTNrWjH1uXrZVQ78OKouIzo6oqivuj2rgsCju8Fl7nrhiWJG3EAXgnZE4iToiOmEpFh0hnXcV+RwFK/8jg4jAFF4/k02BIftIrJNhKl40nZ7Eq9Vu0bdemWd3yhWLkQLdKs1XbSwH8m22DoyzF1oPQjbMgquKufourZT0oz9Qg6x8/K9Zi4pdrD19JMwAX/8Nz/8x7tXclDU2bKgOX4Q8pCHSwkvdfRWiGUlOO3Llz54xx0JumODq9sgVMbGT/aJoS7IB82aTv9j0iA78WFW8MpC4YWwUPzG7N/TNxVLNgSW6meX2GxcpdvcuE92av/ff42Ss3bty4eiF1//Zl3744vGWFeDx0h0eqUvAcHpoBHwWNRxHi6c0/2JuJXcEw7f44GUU1cBDS/99rtYWYrOUJzIZY3/D2kYqGhp6r4fhfkm9a4LL4ruz+YVLT/FLEQyH2xIQsk2Oe9sHhUYVszb5I9RCQl/SNHpm7x+fX3jYotnu97f49WpeW8PSqq1IsEAeVpYKizET0/O6eD7sWoTNKOhst8fDL+VU1KNGF0s8cEPNNBuQ9PAKAc4cBLHm3SqnMdG8Ji/gOX54ErBmTe1CNaeBd/MG25xuoKLSD62+4mjDPcxPin/tYtFiOAzJNk1YV8XFZQLJ9G8d0T/yNPj+LrMW0IAiFm3joxz5pqSH3txWQ4wTWlAF9vTUJRfXeirIKDmbrqkiD44EA54SQ9wbbfXjwkfzj/kYmbDmo3FaNVOTMhcMjpPcTHyQgC7V5fCZHTTcLemgSnjxoLwAQapaf3T+45ssXx/Tr1K5thx7Dn/p46b7b8qt+cjKMDVWZrrinyr13FaVd6Lkx3HYrBOJOGSXrr/GFbfnj2DNy02y3/9CZt/deFJ0mQ9mQuf+7UfULOAuZN2HM7NQM02/Qq9v99kzVXI+oynePRcLC2VYhcOPI5vlfvvXs9CnTpz/z5qe/rU0+95jQHXfIKN3+pp5Ya3bJu1cnl1VnrPlWKlvA0VivzR9WDmMGtL+LQu78r/pM0vKyMwC+ysl0d65e/ttMm58DPSZ4kPzTtPYVc7kQs1jdfq8uOpIO2PY5Kau5rqvCKmZbuOlMvKq4eqvMbxwsmRLzfuP3rnnQHqariqu1oukaPzEhAEZWQHzAsebOqNT2nrxvPRQU3fJk1+uJhQnMIBcaHJXs+NrWO3gt4uRkJA9no+Rd+B2mudhulZn3gJNZBb51WH6UoFbdeln12RSHBVZmloTm/c8ypjmZ14hzgiIN887iYaXQcF1COEWAOyx6wS6fH+HImUkPO9R/N3AkRHZVRXUE+o3/AjAo6sH3DVCL4npfq/pjJplLIddvi8PSvEwnW2tvJikTwL9xeGEJ63hHlWhy6r2cYgmJSdGvPgngxxscVRXzVgAMThjNjbdLoXi8+y203u/EVoVeTW424Qkp97EaUhWjezlDdnXkLJffr+lGMd6xU733UoFUggVmerqJhtyTqorG6qdISkU93Xm9iIhkewBKicsNkuJwd5YwjC1keuFBJ1x1VmIjgEkp8PD4PChhEewTiy1mXPdlWeTaBxBIz+T2oE/HqgqhqplZRDjegowvitsDV9wPJP+YfwFRspz811JMUYX0aWDIOjDGMF2wtb9Mp8D2D9GcrqwEGfJXfvcaAAk/fOl+MOFppklsBVbQuZGl1d1SKhp3gy/tMXDaRbY3Z0zHDljjT+CW3MULQppXLdK8To/SWAhD9YpmC11g+mma4FmZJtwrrKg4IJEKBgHKjnYXlOtzXPmZ/3C0hVLUkQHUlOhMedOighvvs/Jbifm04P4LORzWz1Cxx40+SoIcMDOz4HOmMbthfDYF9P3vxLvwR0VaeitM3pKBfJykUsfH2KLTW1/iBblasOAKqZh55YJNeQA6+ujTNJGdlV1RhBM+ASBMcG9DMUaHIzp2ohzNXv87Gwg0I0lwdlpOhzlBVlV4lRz8s8AIyF7yfw/J1cODyPHUTQBiBvzwiy3KCsL9AT6MZ3EY8dDbeYHmT624RF/UkJpPTM7lyss0xt4AkLRvZllYMcsKSte4woYo+nWAauRpNXLugoB8Qj6c4CxpfLk2k77/6w5SpTNS/HdorFgrXA5v0BOpArerAeYL9lthd0mmwVYSwyz8DgLEpPzz5TtTh/bqkNi6befew6a//sOafVd8ID2jEb4FkLEokXlY8bQ41iqTyzXbgHNtqGsQYcUw8bwlqz4jTcawZsDluZZL500HdJz6ZiWEJjwc0vrs9WVT/vtHvvCMy2s6G+aXbZiA4pbfZ5JxBtN0cxwEC7Xcnd9N9K0xD1TDNWL18hPGNkdV1fC81/BcNk/34+U9+TgY0trM/X7u8XwupHq4ZngRJoCAF6rKrwZCbz6qbs8dhv90lmc+6tHPwYTMJh0MUbG+TZ/hPmCCHODqoqRiXoAlto1K32bIK7Ev27Tk3Esxpofd8wbH8GtWwAf3EhnrfBl8AXn1MBwIblnEqf3ezjda5mIegKXkpnV+TJN3RnyAkuv/NuwOM7ZJmRRmuFxXqK4EunEhlwAiuEmujFmnlr2UWIh5e19Bbtpuqd/hCHF28hlpkCbcTWR6OPVcwGaz5N/DZZmO5vRVP4VxgBs+ecXMvHF8wzdT25dTmXTW8nYwKTwxGRyOEBnv5mXlThLVN4aFS/e28O3PEsZmwOb8TJOOiU33kegCeCBjw9QeHdsmlMtDLK0esLGK3o9t/+sdCnwjzsXVRMKn2EEq6f0RY1p4tMa8Tx2XLfhZYxp1Bn0lDYU1CBP+97nKqL/YuBhNVbxmG+LafJ4K6OomRe1IRLuzxvLvomD32iJMD4c+G++jL8O95ICOGau6DB2MyHL8k3Z5iQwYnb5TFBXDVpzL+P2csCvsEFJ3yX2EeeERxS6TncWAc81DDe4UjcW+6bdb5T4e9WWa4nyp918X12FvrHmhdREadGsa6Vs5aw75KiUD7+I0bE3uL+AKdYD4Dky5+mexEDYiiRMPAVDhsKO1XIxCzEuSEI4MwyIJHu6f/8rgJhXyaZSIucsk9Jr5w86rXA4t05O+pQeiyFlnLxIHEoA1JUN3DhXg+gfyGM9hUV6mu5RPG/SPU1jclM3Ud+f8ob+2bVi3YeueA//fygAgsg0OsPXJ7OZiBM5GODBD7sKAG0khalRVpky6bvdJsAWedhmGl8bdZaUf8dNZFVeZF1NkxbgjbD3xSjkBidxdgbhIxT1gcemgX53Cg+mUDEBFu+F0S2FQnrBAjXdTXSQUAH25BRU5qUdNMBbx9txOOsPLh6tabDMJL+7MVO3PDDbVaA3xFupudj6me0+AxXWffV3YDK1qj+k8uL0sqaAEW91b2CdAxmtSOrHgEYqQL2G+ab9Ftd4axpgWnABV3t6/nsOu55qVEwkTfurH3gU8xCWpTxx8n46frW6CT07BmYTmi00SHxgAK0oHaZFSMDZo8NTKC3JEG6enUDHIVF72qTkT62hBCq7qrMpuKp7Jga9shbOm3lqEUfbbDvRbHK6NkAFJ8BpYXO2hn2w689hdlurmvsWv9aygkrA1CFV9Q45c44ncmZSLaHAdp6v59hlB0RGun4u5AojBuSCgFkvoMeG1r+eu3LR9586t6xb/8uHTSS2r5CGugyjBvNXWTL5gLk3Kxc9b6FJgTkV3WgSfKsPIKjN2BaSUHBFj/actgQ6D/Uh3KS0x6KADgZjXMykAiTaJk1/3LuVKxOJdPtzrQ5soTZ0fp4TyBjTSDLoxI4omyaCEDOvXWkvDLmTeaft+ndWldrHcMfafmDwl6nV/+rd9j6k4HbEm3Xk1H1O0KPLtrL5HaChMZNLTbpw9eezkuVsZLjKrmOvOe8Xst6LLt+Vip5wHML3kvE3nGBcHuPwGSqFEnW8v5p6Zis4YDhuhuMAkgxRHpLVvQl6nLzBGkZdyjPpXcjzH4ipQN7sdCyOOcIymsla/3ZL8zy3SQmbyZP3ooiw6cHiDwgUHLblNftma+Hqs7LOXFw4rifb3aPi98Xzt3t523QIX5dHR+TMa52COmdjoxY439wJNx3626sDFB1mmFUi/czZlxeeTEksRl0eDVBgAVlA4IBoTAAAwSQCdASrIAFMAPjEUiEKiISEXmU3AIAMEtgQ4AMjB890+IX0n8tfZFqL88+9n5WfIDtO6h86jmz/t/dv71P8b7AP0D/jPz/+gD9LP9z/Qf7l7O37Ae4T+mf8r/GewL+Tf1j/x/4f3a/8T/s/9J7kf7d6gf9g/wX/29o7/dewB/f/+B7BP67+q3/tf2x+BX9r/2w+Ab+g/3v/3+wB+//sAegB2Kf8Z/Db9d/k54afkfx3/cDuwvX3tF+2PvZZr52f8Dhn4AXr3/V+gjAs49/ZegF69fPu+I/y/SXxAP5D/TP+N61f8HwYfsf+Y9gD+V/0X/i/5X8ovpj/qP/F/nfOn+c/5L/w/6T4Av5L/Q/+D/efyc+cb2SftL7Gf6wN4qmUhOaRNr1YwM95Ap/jhtQMBzihTRLwEtJuikhl1LWvb/MWs88uzoGX8aEMTlWGMuvyu01sisvGWCx+/xHYSsigRxWHagAfkjlFUntvPwx27+HrDRQx9Qk6lN2gV4NUW8BFnhKZV0trSSpHDSJXUhbTty1e0L3XdA2EkF+uUdNtDcC40UOWIdH4pduGEGBJ8MjfNfq112AWz4aR3utu6JjALeQyPSSHwxbm8by4Oy5Us609cH0/+1rILhnvdQcZd4fxqfrEf+ClCT3G7fcOFKZSy1G2378HtbJ2fVJXILco2ZZ06lV9XIvmJHDGeBUiOyfSlMaosOe9SVvt3mQAKiy11c+SZrr097M2hOpcRRLTSV3h4tO4UyrhKYcQusZPjwQco+xAhbWXqrlFGyK5MRETVWAAA/vlHgAfPzpiDvr+vAgwiTfKFB6WUlsFlEsd1SHYgfoEpYHTift9OZa30Nw/Y9fBvtmwWbyCP3vyzgQcm8cHHli2J3amLPVvLyR1vxrMHwpNghpAN6QGdljIF/LS63UdhR3+bC6WLfZYesIgTbHNymo+I3ty2M+qcFJ2/Qh1j8s6L/4prL5I0CsFlN4dxme1tVpdcXdZ3F2P+qvhgS3tJnod8pppxLKoGob99RJ2Lbi2F45vMUp2AKtBaZvjAZBgciykuX/nTx6mKcj5+S/P+lHu2+uvsUfe1Xa4tFD1l7pLPf2J2d+/9tQkoYm4W7pH8jdQsB6bBO7Gt3jCsgCVPJhI3nHt/mjTD++PwqGUMvwAxVArq9CTa7aVgH+NzrLK9VeNRW3tGW76nDbxf2mv6xX4NH3amRPsvY+/JMDbvCDU851miv8GhrxTSI2v0vRL42i0IB+qOq46E/BP9jSJVWiFT43ubugHC++RGD2EPOl5F6pyFZq6u9+SnwI2WJwfsH9QnDsxJuCDcZFpZ1aXQEsNnkdm3f9mCTkU/lBtjK5eRrYBtkT2fB8L9cxLGu4UJfW7HNXbzV+PGUFXqxMmFs0/Px+SvbMAhloPgBq+eKY/8VM8PsjIN4t/TdTYSI+Q3ObZxzEpRRyazfRvxc0na1DBFZh+W73j5td+alDrX1WR2NRyzTsJXQjWfgfJEULZ8+XtRxov844CmGO8J0TpkfPnfUm2g8pnjh5YFiujZbCX7g0oJ/BqVVVd/Ixe4GmAPA6BJGUyWnvJdYs3lc3F8h/aulc9SrQ2dYuieKysV1yrQbMrj4Z/Gy3K1KoFZwIniBPaTh4l/HVdcA6+Ne+sqLxZou8KImx2uxAWpWu9Qk+a0u0s1MXXH2TFjxtts3V3ODXKX9eFLMxgc7No/cQ3qU1zGlXY1RXqzquyYgn1jpwnptwPAZKI/NCwI/RM7ieISziThDGRMtZeJWzQGH1J2W+TseRMYUuv67KJcn51qtyFqF8mAIv0hYoFaRSWQom96agw1EDqEVI8NR1v2+HXb/xBAebWDG4YhojWXGxlkxPYlt3YxxZ1zUKSeJgvv6b1otBSXC17jpq+KR8qKfSRKzFZ+uPcxWrQ+5zkvf1G/b3unuPj/1Q9qH//+h5N95VrSf6grfFXDw/NZ1KHO5xDrmS+HQa1s4fHUPMiFQIjgka5xrDCHgdcnAM0sXVhp+58Fc5riYy346+MdDl6rPyVHt9wqOWigxTyZR0+0OYW0wRWnnfkJ9mQrJArFGE7wO1qqusN3nYxw2RrHkvSnvbf0I/Nekrb1e+gnE+52D/CXHPP+3E5ViAfbpGfqIakt56/X6hcrXUhneGs0HhKCToPTK2VPB5hJRZQzuHZypIdS5XKNkHir7fUnGevuKwbV0QOyMadUvkJPWZA4xZZLyC2hwcFRBCALQKXV49KPqdLds/BoQ2s59x/y7LXZGstt38xHse0j/Gi/l0BQj+S9NSCNYf4Z97FFJZYvHKDJDe6O7rvh8nlR6SloDHAN86wGjN151Qeg9A2mHOezDvEO1hZ6BHiPU5BYbSm3PUqNQorNuf0L8pPhZvZHzqRF9xUCJIKMJatpOlRVl5iIS0wPv9HY7Z0ggOV8OqzIuoLyKYtvT/StBlLOb7rPeFbJQSuwq7YcZrsGc+zE6bX5atwpJqJuZYew6aZSW3roRcfj6MTsTtbBO3fG/UqMpfCs5U/5Usr3Ck7iTiV58kdGu9Q7ygyFQzW+sq5/lgO/t0oHMhvRNGTPEQnswpnvXGR9cjYt+ar2DtgExh+K85NdkF7kb3FnvSC4mMOpHvErTsWEAb8YiBP3oy5GBJIA8e+pzRZtXW/jUsFVTnDjZm5Wf+kThAa7UANszk/53c6H6BUnRuGlVo+WVgAl0nEgHI5dfMAqqq55G9tBTBtzpZmDwJLder9UDxYLnQsI/nzIioXlpcH15p9siJNNEgfyUpQRFBT87Jd+PtJ7Bmp7N5bHpGtiAMz8/9KkY9edJZIu8l/MZ9OXKQBwbGxLCeSJEbw6wwvFtPCpb1E3NmkNRV4OcYoPzXNlumj1Od8ejwipaDaY0Pmg4MGdVkGT84u7N2wwYzuwkRIaaH0LfV36WCJStAZ4fmD/xYYRPquC9UkA9l3RiRy5sWpiF8pRko2IZByWxlgzb+6lZ8fU0vIoD3J3kTTJxlJTWXuKT7LR5qwbtW2ZjwQN7HWxdg+/tbGP6zGXe+9gaY++J/YNP0fxlO5nR4nafOUUdvwGg4nZn+VsW0+mgxjhgnO5Wo6j9WTiwTzJs7SKo70nDDJO2E2LUNSFNzHnKXiBmfZcTdJSM8972Tkuz3CHvuQWaunzNz3bv/bzqv30NH4H9suG847rmVmrUm4JsB6zk/CQn1NqNsoFQsz7unAroPsKCgqkr/I0g16e12xxUOoyh8rrQdwu42s5++ErUUoVQg9kII6w2jkiP+feEY8Td7vhz1r12Wd6ZIuelNjPIwhQmk1DYOP7HTTSBj/cWlhjgKc9xT1+cKtthv2euBuPvwSUxvb1K73vkA6b2QvhBEagaKcxN+CGu9KMsri8OY6hPtFimXO+JPNysKQATcZ+n5bTP8oSJlO0RL8ngV4lyKAVQgBGNquH40oV24UQ3KRQ7KUIsv8vzFuVYN8fCSw4W208D6it8GLm13rntKuYi+vbzhebpMgjd/5oqt1MFY36ZzKxPTvF/MtekEAD0mnlJDJTy8ZZYuqdQYIZnrk4m9r+Qlmd6cDBWoL/0sWfGf3M9Vwu/0uIibTGKv8qtUBwhQtr9DaNKtjWjpLVJiPqIIOtOqjndjeQWyp7jQST/cjjR+VH/PHanWUcK2hOhM79NMmSpMWerEgA/3M2Pw2mbW+b2/2lNE35oUOyQ6rd1h14guzrDpNdEpvMu56kgBbwL4t7vv4A5jz5d8iQrfIv/cpq0hp0GPSNpsj3/9FMCYne81Cao2sT9XGUOZJBZ9SluWbGteT3yCwqjzJYuYZeuK37+LcZcX1N0nrvQfiC4Hi67gDO8ZO7hQkvgFbtx+3mf+t8Zgk4YMwzV8jHc4Me0Z2mpo78UfmkKtEMx/1wZr2U9vI1AQ2cIP5XVitiwuZmpNtnyEm/fn21/sqXb19BVujxOBiiMc6ZYttB9xkgUXXtwttHvoXwl1RKaw/5+nVM8elzPIfHDFjGpf4rAIxe5PqfwED/lppOYwfRNNUiCD+EuKuKyNNX/sxtsfD4psnEDvG6qH715mkW6Smzo5IguAPUVNc/3Bowo7zm9FWY0wPSP1sXcBCRH9ycx7gYxVwD7t5PQaXr7+dp/hwtW7+NzZu0GG4U0Y4vLdL19nfrmTfw/VqvLA9aOJRgFZYoU4r6eS3rwykrymu6KhL1S5/aBHaN6Avvyz7Npz9TAGNGEk/vbB2b0VDYbup1jk+clHdiZDeK4Fe/0i9n8Pdfg3KGvdj4v6udf64Tz+Hy3aDp8dDeC4OznbQZXDPpy0qzgNwo1VhBaeEmYbIzz14q14Kxq2e3z2nAJDfNxfmevA2tj/rtN7ts+jua5IPk7hPF9HXDYbwcheoYSOLVWcfPO3UhADFo8COT0RZUMnJkPpSkUoX3csBPVGbFppDHoONR1+VmHpRannsqiE1mbr9snUruSz68tAKSLGKB97NBjmnOKlWG9+25DVbhFThEJPkebY68jEU+Udbg5hYT5A+tblCxBO75v+SN+GabdkXWWVmMcOuxe/FaFkoCKkYkU/+6vUhlTtd5RmSYGnFUkXSZCM/23A1ZtU1UhsVdZRCJtebeK6oGyGGcozTpBnjietyLjN8hECSDHBVvOJbNqN9tuTMn25MkZFN3iNKnA+A1G5AdyUutzSxOfHA4CfhTfQaEIK+ja/M/EBpfLqlqdJqFo4PrUFkgXbOKYthe8BJTI+wE0DJmnKXVy2fWDc7Z9ycdvh1bYFpEZvBiBlfZ6FNMls9xr1yPAwUEbn54uMw1ATS8rCTbsX6s5dPzNjJzS2VBs3qoVwAAAC58gtcNd/pkbsG+gVF2l3IQKm/rjvyoZfgDnszmGvkkonWT9j/XUkYT4SAe0/wsAAnp1sLgy/0/uz/swzpiCS3+EqtUF7pAoQ5tlTPoH9evLDv3lccX42KzpSLnUOVrCOu+v4Y6p9/ABIPijNqq8Hr0YBDhBnjI+Kdo5tJHKLmij54F9VQXQm4dh3GahBygoiz8CCrZLFLFhH5yjtpovCNs9ytrUqSrC6IRs0daeU10NxWtLXMmHZLcRMRwoW4OeaN/AxWllWu6Rb6Z/ixaX3wB/F+pryceKLmPw1XNPFSjvEubrF/fDSKqhjTA1aBBcsWHPahP0RzaMqS0NWfQerkdkOti00Z38C3ZK5H2fxGIZfDfPpskHLeu06g7G2kVtDFQCzBEMTDY0e8XBZV5OxXF0tLKA+Qc1rOuujCCP29/uHzOwOEezkZukpSRMo3oCZgznpqkm7x+rUv9ktpQhRJcdrVMI4UwJ2RnJSJ2qdqidi2cNgrnbiAd1U7tMzDSHr+0/Wl4E5XFGwa7NP8HPtfBtq8+piuwGDju3l8/2XZNNp6tbI+PtW/z5X5XL4gT2Cz9DLDR/HEQLiypr9FSC72RWoKNoabiLKg9SAkMP6hniIXLIUJ9Mc0SyFWzq8oDf/4TdGgvAvUsEK6Nc+XmtzEOSidYoWINIecwOmufmSm3FgCqe5YupzS9PTva9Oi+cA6jvXbb/RGfQtEUIuIsDfd7jrlexsE2NkIZKNOWaSSIf/DLVQofQy/lpDDsCLyK8YE7nWCS/PZ0FMi1/hpgGhrIfT8vcYQl5PGOBcZ2yMC6uzz6eyMWK+S/0X5X9YNGKySjgp7oC45iyoD0rzeKtX9ZFimN8OODEwQhnxUVJD5fV0GSQnLgeS1WW4+Dbcy2WsfQdMc+Vg+30n+P9QJ4lTQqHNFIt/wI1eVuW0Dg2hCjSJNqENXGConyepUH4iChEC2oBQOBs8eUdC8+mpfWJKM8tVW0hgAUl26TDxNRMT8/pyN8bbvkcO39TqwYa/ZuZLjYvbUXGZ0HWlE576iEkTBkXOc4M0GgqPMhmuM9WRdEMpAV3uKyVCjN9pocBi6/hOn9Y+pPQK1ge6RGG+h5P0d65QfROd9Fk9qBWUQ0rRtr947z518w4yrAF+3d+igqxIdCvzYsOufmzXonn9+mqPCng2rrkUUPk85d7Y1Anbxhw6eCkwZgCECZrMx0QKVGLNWXsnszUy7AhVV1z/TpGbSttWeOjuOiSDDqLcQL8YPR5qTkAtjsfmgfubjbIsYCAAuFbdNLrl6qBdsqk63VFDX0ByM/hr0YJQLmS9QFoDu347m0ME221wxSb78oCvs34aC4ptwikilU1kEWZtPoCLhSeB0W/D/teHehLJUtr8ZryJ1xq9N1fgpjZPslH4cC7N4Yt/DtLcM/NY8LigP2MlOPx2LkyyRvb+JSI/w2vxybFNr7NKISffkR1gqBPzLJpmAAAAAAAAPlt4wy+oOiH7qAKvUFX1eDCZqe0t1Zbmxwt03vUjJc4lyHrNRO9rDrnaWZJTpMNaUU9wP+G5EcppIg0mLsieIYiTqnL4BhgvaCyaXDiGgkiNOyh27VZlabN+2s8f6tmNbeV3fdGg6YxGwrBtaLvVM4neSRoukdX7SMH7Xc66uZGEw4LqeQcToti9biJjZ7k97NhrPPr7Riz7jqx9WvIzaAyD64SHRvYgXoALcAAAA=" alt="Leak Detector"><div class="t"><b id="ht">Inspeksjoner</b><small id="hs">Leak Detector · Feltmakker</small></div></header>
 <main id="main"></main>
-<footer class="pad mute small">Prototype med eksempeldata. Det du legger inn lagres bare i denne nettleseren. <a href="https://claude.ai/artifact/F2QdHa6sDkh29qTvzYaZDg">Se planen (whiteboard)</a> · <button class="linkbtn" data-act="nullstill">Nullstill demo</button></footer>
+<footer class="pad mute small">Prototype med eksempeldata. Det du legger inn lagres bare i denne nettleseren. <a href="https://claude.ai/artifact/F2QdHa6sDkh29qTvzYaZDg">Se planen (whiteboard)</a> · <button class="linkbtn" data-act="nullstill">Nullstill demo</button> · <button class="linkbtn" data-act="tut">Vis veiledning</button></footer>
+<div id="tut" hidden></div>
 </div>
 <script>
 /** @license
@@ -575,13 +586,13 @@ function seed(){return{view:'liste',cur:null,tab:'felt',insp:[
  {id:'a1',nr:'LI-E2611047',kunde:'Sandnes kommune',strekk:'Eventyrveien A',kontraktor:'Eksempel Graving AS',maalesystem:'Leak Detector 06',flytekabel:'LOP1-FL8001 26020724',startkum:'15376',endekum:'',meter:1850,ut:day(2,9,10),opp:null,inn:now0-2.25*H,
   okter:[{inn:day(2,7,30),ut:day(2,15,45)},{inn:day(1,8,0),ut:day(1,14,30)}],
   km:[{bil:'Bil 1',km:64,t:day(2,7,20)},{bil:'Bil 2',km:64,t:day(2,7,25)}],
-  logg:[{t:day(2,8,15),x:'Ankommet strekket'},{t:day(2,9,10),x:'Kabel satt ut'},{t:day(2,10,42),x:'Spylebil ankom'},{t:day(1,9,5),x:'Måling startet'},{t:now0-2.25*H,x:'Stemplet inn'}],
+  logg:[{t:day(2,8,15),x:'Ankommet strekket'},{t:day(2,9,10),x:'Kabel installert'},{t:day(2,10,42),x:'Spylebil ankom'},{t:day(1,9,5),x:'Måling startet'},{t:now0-2.25*H,x:'Stemplet inn'}],
   avvik:[{t:day(2,11,20),type:'Tilgang/stedlige forhold',alvor:'Lav',beskr:'Kum ved Eventyrveien 12 blokkert av parkert bil, ventet 25 min.',status:'Lukket',bilde:''}],
   status:'aktiv',kommentar:''},
  {id:'a2',nr:'LI-E2611044',kunde:'Stavanger kommune',strekk:'Solsikkeveien B',kontraktor:'Eksempel Rør AS',maalesystem:'Leak Detector 04',flytekabel:'LOP1-FL8000 23010509',startkum:'20114',endekum:'20187',meter:920,ut:day(9,8,30),opp:day(6,14,0),inn:null,
   okter:[{inn:day(9,7,45),ut:day(9,13,15)},{inn:day(6,10,0),ut:day(6,15,0)}],
   km:[{bil:'Bil 1',km:18,t:day(9,7,40)},{bil:'Bil 1',km:18,t:day(6,9,50)}],
-  logg:[{t:day(9,8,30),x:'Kabel satt ut'},{t:day(6,14,0),x:'Kabel trukket opp'}],
+  logg:[{t:day(9,8,30),x:'Kabel installert'},{t:day(6,14,0),x:'Kabel trukket opp'}],
   avvik:[],status:'klar',kommentar:'Ingen avvik. Måling gjennomført som planlagt.'}]}}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.insp))S=seed();
@@ -620,7 +631,7 @@ function vList(){
 const NR=/^LI-E(\d{2})(\d{2})(\d{3})$/;
 const nextNr=()=>{const d=new Date(),max=S.insp.reduce((a,i)=>{const m=NR.exec(i.nr);return m?Math.max(a,+m[3]):a},0);
  return 'LI-E'+pad(d.getFullYear()%100)+pad(d.getMonth()+1)+String(max+1).padStart(3,'0')};
-function vNy(){return `<form class="pad form" id="nyform">
+function vNy(){return `<form class="pad form" id="nyform" novalidate>
  <label>Inspeksjonsnr.<input name="nr" required value="${nextNr()}" pattern="LI-E[0-9]{7}" title="Format: LI-EÅÅMMLLL, for eksempel LI-E2611048" autocapitalize="characters"><small class="mute" id="nrhint">Foreslått automatisk: år, måned og neste løpenummer.</small></label>
  <label>Kommune/kunde<input name="kunde" required placeholder="Sandnes kommune"></label>
  <label>Navn på strekk<input name="strekk" required placeholder="Eventyrveien A"></label>
@@ -629,6 +640,7 @@ function vNy(){return `<form class="pad form" id="nyform">
  <label>Målesystem${msSelect('name="maalesystem"','')}</label>
  <label>Flytekabel${pick(FK,'Velg flytekabel','name="flytekabel"','')}</label>
  <div class="two"><label>Startkum<input name="startkum" placeholder="15376"></label><label>Endekum<input name="endekum" placeholder="Fylles inn senere"></label></div>
+ <div id="nyerr"></div>
  <button class="btn primary wide">Opprett og åpne</button></form>`}
 const MS=[['Leak Detector 01'],['Leak Detector 02'],['Leak Detector 03'],['Leak Detector 04','Gjøvaag'],['Leak Detector 05'],['Leak Detector 06'],['Leak Detector 07'],
  ['Norva24 Midt 01'],['Norva24 Øst 01'],['Norva24 Sør 01'],['Norva24 Vest 01']];
@@ -665,7 +677,7 @@ function tFelt(i){
  :`<button class="stamp in" data-act="inn"><span>Stemple inn</span><small>Teamleder stempler for hele teamet</small></button>`);
  const okt=i.okter.map((o,r)=>`<li><span>${dato(o.inn)}</span><span>${tid(o.inn)}–${tid(o.ut)}${o.manuell?' <em>manuelt</em>':''}</span><b>${fmtT((o.ut-o.inn)/H)}</b>${L?'<span></span>':`<button class="x" data-delokt="${r}" aria-label="Slett økt">×</button>`}</li>`).reverse().join('');
  return stamp+`<h3>Måleperiode</h3><div class="two">
- <button class="btn ghost" data-act="kabelut" ${i.ut||L?'disabled':''}>${i.ut?'Satt ut '+dt(i.ut):'Kabel satt ut'}</button>
+ <button class="btn ghost" data-act="kabelut" ${i.ut||L?'disabled':''}>${i.ut?'Installert '+dt(i.ut):'Kabel installert'}</button>
  <button class="btn ghost" data-act="kabelopp" ${!i.ut||i.opp||L?'disabled':''}>${i.opp?'Trukket opp '+dt(i.opp):'Kabel trukket opp'}</button></div>
  <label class="inline">Antall meter<input type="number" inputmode="numeric" min="0" data-f="meter" value="${esc(i.meter??'')}" ${L?'disabled':''}></label>
  ${oppdrag(i,L)}
@@ -703,7 +715,7 @@ function refData(i){
  return{type:T,title:T==='opp'?'Opptrekksreferat':'Installasjonsreferat',badge:T==='opp'?(i.status==='klar'?'Fullført':'Utkast'):'',
   oppdrag:[['Inspeksjonsnr.',i.nr],['Kommune/kunde',i.kunde],['Navn på strekk',i.strekk],['Kontraktør',i.kontraktor]],
   utstyr:[['Målesystem',i.maalesystem],['Flytekabel',i.flytekabel],['Startkum',i.startkum],['Endekum',i.endekum],['Antall meter',i.meter?i.meter+' m':'']],
-  tid:T==='opp'?[['Kabel satt ut',i.ut?dt(i.ut):''],['Kabel trukket opp',i.opp?dt(i.opp):''],['Antall dager ute',i.ut&&i.opp?dager(i.opp-i.ut):'']]:[['Kabel satt ut',i.ut?dt(i.ut):''],['Måleperiode',i.ut?'Startet '+dt(i.ut)+', pågår':'']],
+  tid:T==='opp'?[['Kabel installert',i.ut?dt(i.ut):''],['Kabel trukket opp',i.opp?dt(i.opp):''],['Antall dager ute',i.ut&&i.opp?dager(i.opp-i.ut):'']]:[['Kabel installert',i.ut?dt(i.ut):''],['Måleperiode',i.ut?'Startet '+dt(i.ut)+', pågår':'']],
   okt:okt.map(o=>dato(o.inn)+' kl. '+tid(o.inn)+'–'+tid(o.ut)+' ('+num((o.ut-o.inn)/H)+' t)'+(o.manuell?', lagt inn manuelt':'')).concat(i.inn?[dato(i.inn)+' fra kl. '+tid(i.inn)+', pågår']:[]),
   logg:logg.map(l=>[dato(l.t)+' '+tid(l.t),l.x]),
   avvik:i.avvik.slice().sort((a,b)=>a.t-b.t),
@@ -744,7 +756,7 @@ function refText(i){
 }
 function mangler(i){
  const m=[];if(i.inn)m.push('Teamet er fortsatt stemplet inn.');
- if(!i.ut)m.push('Kabel er ikke satt ut.');else if(!i.opp)m.push('Kabel er ikke trukket opp.');
+ if(!i.ut)m.push('Kabel er ikke installert.');else if(!i.opp)m.push('Kabel er ikke trukket opp.');
  if(!i.meter)m.push('Antall meter mangler.');if(!i.kontraktor)m.push('Kontraktør mangler.');
  const a=i.avvik.filter(x=>x.status!=='Lukket').length;if(a)m.push(a+' åpne avvik må lukkes.');return m;
 }
@@ -830,6 +842,30 @@ let vis=null;
 const vBilde=()=>vis&&IMG[vis]?`<div class="ov lys" role="dialog" aria-label="Bilde"><img src="${IMG[vis].d}" alt="Bilde av avvik"><button class="btn ghost lukk" data-act="lukkbilde">Lukk</button></div>`:'';
 const alert2=t=>{const m=document.querySelector('.avvik')||$('main');const p=document.createElement('p');p.className='note warn';p.textContent=t;m.prepend(p)};
 let pend=null;
+let tut=null;
+const TUT=[
+ {q:['.stamp'],h:'Stemple inn og ut',t:'Teamleder stempler inn for hele teamet når dere er ute, og ut når dere drar. Timene blir mobiliseringstimer.'},
+ {q:['[data-act="kabelut"]','[data-act="kabelopp"]'],h:'Kabel installert og trukket opp',t:'Trykk «Kabel installert» når kabelen er på plass og logger, og «Kabel trukket opp» når dere trekker den opp igjen.'},
+ {q:['[data-tab="logg"]','[data-tab="avvik"]'],h:'Logg og avvik',t:'Skriv hva som skjer underveis, og registrer avvik med bilder.'},
+ {q:['[data-tab="km"]'],h:'Kjøring',t:'Før kilometer per bil, både når dere installerer og når dere trekker opp.'},
+ {q:['[data-tab="faktura"]'],h:'Referat',t:'Referatet lages automatisk av det du har fylt inn. Send installasjonsreferatet til Leak Detector når dere er ferdige i felt, og opptrekksreferatet når oppdraget er ferdig.'}];
+function tutRect(st){const els=st.q.map(s=>document.querySelector(s)).filter(Boolean);if(!els.length)return null;const r=els.map(e=>e.getBoundingClientRect());
+ return{l:Math.min(...r.map(x=>x.left)),t:Math.min(...r.map(x=>x.top)),r:Math.max(...r.map(x=>x.right)),b:Math.max(...r.map(x=>x.bottom)),el:els[0]}}
+function drawTut(scroll){
+ const box=$('tut');if(tut==null){box.hidden=true;box.innerHTML='';return}
+ const st=TUT[tut];let R=tutRect(st);
+ if(R&&scroll&&(R.t<140||R.b>innerHeight-230)){R.el.scrollIntoView({block:'center'});setTimeout(()=>drawTut(false),80)}
+ R=tutRect(st);const p=8,app=$('app').getBoundingClientRect(),L=Math.max(app.left,0)+12,Wd=Math.min(app.width,innerWidth)-24;
+ const below=!R||(R.t+R.b)/2<innerHeight/2,pos=R?(below?`top:${Math.round(R.b+p+12)}px`:`bottom:${Math.round(innerHeight-R.t+p+12)}px`):'top:30%';
+ box.innerHTML=(R?`<div class="tspot" style="left:${Math.round(R.l-p)}px;top:${Math.round(R.t-p)}px;width:${Math.round(R.r-R.l+2*p)}px;height:${Math.round(R.b-R.t+2*p)}px"></div>`:'<div class="tdim"></div>')+
+ `<div class="tutb" role="dialog" aria-modal="true" aria-labelledby="tuth" style="left:${Math.round(L)}px;width:${Math.round(Wd)}px;${pos}"><div class="tdots">${TUT.map((x,k)=>`<span class="${k===tut?'on':''}"></span>`).join('')}<small>${tut+1} av ${TUT.length}</small></div><h3 id="tuth">${st.h}</h3><p>${st.t}</p><div class="tutrow"><button class="linkbtn" data-act="tutskip">Hopp over</button><button class="btn primary" data-act="tutnext" id="tutok">${tut===TUT.length-1?'Kom i gang':'Neste'}</button></div></div>`;
+ box.hidden=false;const ok=$('tutok');if(ok)ok.focus({preventScroll:true});
+}
+function startTut(){S.view='insp';S.tab='felt';pend=null;slettId=null;vis=null;tut=0;render();setTimeout(()=>drawTut(true),60)}
+const endTut=()=>{tut=null;S.tutSett=true;save();drawTut()};
+addEventListener('scroll',()=>{if(tut!=null)drawTut(false)},{passive:true});
+addEventListener('resize',()=>{if(tut!=null)drawTut(false)});
+
 function vModal(i){
  if(!pend||!i)return '';const inn=pend==='inn',n=Date.now();
  return `<div class="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="dlg"><h2 id="mt">${inn?'Stemple inn?':'Stemple ut?'}</h2>
@@ -856,6 +892,7 @@ function render(){
 const go=()=>{save();render()};
 
 document.addEventListener('click',e=>{
+ {const sb=e.target.closest('form button:not([type=button])');if(sb&&sb.form){e.preventDefault();if(!sb.disabled)handleForm(sb.form);return}}
  if(e.target.classList.contains('ov')||e.target.closest('.ov.lys')&&e.target.tagName==='IMG'){pend=null;slettId=null;vis=null;render();return}
  if(e.target.tagName==='IMG'&&e.target.dataset.img&&e.target.src){vis=e.target.dataset.img;render();return}
  if(Date.now()-swipedAt<400&&e.target.closest('.card'))return;
@@ -865,7 +902,7 @@ document.addEventListener('click',e=>{
  if(b.id==='back'){S.view='liste';S.cur=null;go();return}
  if(d.open){S.cur=d.open;S.view='insp';S.tab='felt';go();return}
  if(d.tab){S.tab=d.tab;go();return}
- if(!i&&!['ny','nullstill','avbryt','slettok','lukkbilde'].includes(d.act))return;
+ if(!i&&!['ny','nullstill','avbryt','slettok','lukkbilde','tut'].includes(d.act))return;
  if(d.delokt!=null){const o=i.okter.splice(+d.delokt,1)[0];log(i,'Økt slettet: '+dt(o.inn)+'–'+tid(o.ut));go();return}
  if(d.delkm!=null){i.km.splice(+d.delkm,1);go();return}
  if(d.avstat!=null){const a=i.avvik[+d.avstat];a.status=a.status==='Lukket'?'Åpen':'Lukket';log(i,'Avvik '+(a.status==='Lukket'?'lukket':'gjenåpnet')+': '+a.type);go();return}
@@ -873,6 +910,9 @@ document.addEventListener('click',e=>{
   ny(){S.view='ny';S.cur=null},
   nullstill(){S=seed();idbClear()},
   lukkbilde(){vis=null},
+  tut(){const x=cur()||S.insp.find(y=>y.status!=='klar')||S.insp[0];if(!x)return 'stay';S.cur=x.id;startTut();return 'stay'},
+  tutnext(){tut++;if(tut>=TUT.length)endTut();else drawTut(true);return 'stay'},
+  tutskip(){endTut();return 'stay'},
   inn(){pend='inn'},
   ut(){pend='ut'},
   avbryt(){pend=null;slettId=null},
@@ -881,7 +921,7 @@ document.addEventListener('click',e=>{
   ferdig(){redig=false},
   okinn(){pend=null;if(!i.inn){i.inn=Date.now();log(i,'Stemplet inn')}},
   okut(){pend=null;if(i.inn){i.okter.push({inn:i.inn,ut:Date.now()});i.inn=null;log(i,'Stemplet ut')}},
-  kabelut(){i.ut=Date.now();log(i,'Kabel satt ut')},
+  kabelut(){i.ut=Date.now();log(i,'Kabel installert')},
   kabelopp(){i.opp=Date.now();log(i,'Kabel trukket opp')},
   manuell(){const f=new Date($('mfra').value).getTime(),t=new Date($('mtil').value).getTime();
    if(!f||!t||t<=f){$('merr').textContent='Sjekk at «Til» er etter «Fra».';return 'stay'}
@@ -897,13 +937,18 @@ document.addEventListener('click',e=>{
  };
  if(A[d.act]&&A[d.act]()!=='stay')go();
 });
-document.addEventListener('submit',e=>{
- e.preventDefault();const f=e.target,i=cur();
+document.addEventListener('submit',e=>{e.preventDefault();handleForm(e.target)});
+function handleForm(f){const i=cur();
  if(f.id==='nyform'){const fd=new FormData(f),id='i'+Date.now(),nr=fd.get('nr').trim().toUpperCase();
-  if(!NR.test(nr)){$('nrhint').textContent='Bruk formatet LI-EÅÅMMLLL, for eksempel LI-E2611048.';return}
-  if(S.insp.some(x=>x.nr===nr)){$('nrhint').textContent=nr+' finnes allerede.';return}
+  const feil=[],bad=[];f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  if(!NR.test(nr)){feil.push('Inspeksjonsnr. må ha formatet LI-EÅÅMMLLL, for eksempel LI-E2612048.');bad.push('nr')}
+  else if(S.insp.some(x=>x.nr===nr)){feil.push(nr+' finnes allerede. Bruk et annet nummer.');bad.push('nr')}
+  if(!fd.get('kunde').trim()){feil.push('Fyll inn kommune/kunde.');bad.push('kunde')}
+  if(!fd.get('strekk').trim()){feil.push('Fyll inn navn på strekk.');bad.push('strekk')}
+  if(feil.length){$('nyerr').innerHTML='<div class="note warn"><b>Mangler før du kan opprette:</b><ul>'+feil.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+   bad.forEach(n=>f.elements[n].classList.add('bad'));const fx=f.elements[bad[0]];fx.focus({preventScroll:true});fx.scrollIntoView({block:'center'});return}
   S.insp.unshift({id,nr,kunde:fd.get('kunde').trim(),strekk:fd.get('strekk').trim(),kontraktor:fd.get('kontraktor').trim(),maalesystem:fd.get('maalesystem').trim(),flytekabel:fd.get('flytekabel').trim(),startkum:fd.get('startkum').trim(),endekum:fd.get('endekum').trim(),meter:null,ut:null,opp:null,inn:null,okter:[],km:[],logg:[],avvik:[],status:'aktiv',kommentar:''});
-  S.cur=id;S.view='insp';S.tab='felt';go();return}
+  S.cur=id;S.view='insp';S.tab='felt';go();if(!S.tutSett)startTut();return}
  if(!i)return;
  if(f.id==='loggform'){const x=$('loggtxt').value.trim();if(x){log(i,x);go();const n=$('loggtxt');if(n)n.focus()}return}
  if(f.id==='kmform'){const k=+$('kmval').value;if(k>0){i.km.push({bil:$('kmbil').value,km:k,t:Date.now()});go()}return}
@@ -914,7 +959,7 @@ document.addEventListener('submit',e=>{
    i.avvik.push({t:Date.now(),type:fd.get('type'),alvor:fd.get('alvor'),beskr:fd.get('beskr').trim(),status:'Åpen',bilder:ids});
    log(i,'Avvik registrert: '+fd.get('type')+(ids.length?' ('+ids.length+' bilde'+(ids.length>1?'r':'')+')':''));go();
    if(feil)alert2(feil+' bilde'+(feil>1?'r':'')+' kunne ikke lagres.')})()}
-});
+}
 document.addEventListener('change',e=>{const k=e.target.dataset.f,i=cur();if(!k||!i)return;
  i[k]=k==='meter'?(e.target.value?+e.target.value:null):e.target.value;go()});
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('.sw .card');if(!c||pend||slettId)return;sw={c,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId}});
@@ -923,7 +968,7 @@ document.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;c
  e.preventDefault();sw.dx=dx;sw.c.style.transform='translateX('+dx+'px)';const w=sw.c.parentElement;w.classList.toggle('r',dx<0);w.classList.toggle('go',Math.abs(dx)>90)},{passive:false});
 const swEnd=(e,ok)=>{if(!sw||e.pointerId!==sw.id)return;const s=sw;sw=null;if(!s.on)return;swipedAt=Date.now();s.c.style.transition='';s.c.style.transform='';s.c.parentElement.classList.remove('go');if(ok&&Math.abs(s.dx)>90){slettId=s.c.dataset.open;render()}};
 document.addEventListener('pointerup',e=>swEnd(e,true));document.addEventListener('pointercancel',e=>swEnd(e,false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(pend||slettId)){pend=null;slettId=null;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tut!=null){endTut();return}if(e.key==='Escape'&&(pend||slettId)){pend=null;slettId=null;render()}});
 document.addEventListener('input',e=>{if(e.target.id==='sok'){q=e.target.value;$('res').innerHTML=listRes();return}const i=cur();if(i&&e.target.dataset.f==='kommentar'){i.kommentar=e.target.value;save()}});
 const tick=setInterval(()=>{const i=cur();if(!i||!i.inn)return;const l=$('live'),s=$('sumT');if(l)l.textContent=dur(Date.now()-i.inn);if(s)s.textContent=fmtT(timer(i))},30000);
 render();
